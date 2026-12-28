@@ -234,7 +234,7 @@
           <a class="btn btn--primary" href="${archyCfg.bookingUrl}" target="_blank" rel="noopener noreferrer">
             ${archyCfg.ctaLabel || "Schedule Online"}
           </a>
-          <p style="font-size: 0.88rem;">Prefer to talk with Kai or our front desk? Call <a href="tel:+13014418686">(301) 441-8686</a> or text <a href="sms:+12404335165">(240) 433-5165</a>.</p>
+          <p style="font-size: 0.88rem;">Prefer to talk with Kai or our front desk? Call <a href="tel:+13014418686">(301) 441-8686</a> (call only) or text <a href="sms:+12404335165">(240) 433-5165</a> (SMS only).</p>
         </div>
       `;
     } else {
@@ -259,7 +259,63 @@
   }
 
   /* ------------------------------------------------------------------------
-     6. Gentle Scroll Reveal
+     6. Online Appointment Request Form — Mutually-Exclusive YES/NO SMS Consent
+     ------------------------------------------------------------------------ */
+  const yesBox = document.getElementById("sms-consent-yes");
+  const noBox = document.getElementById("sms-consent-no");
+  const consentFeedback = document.getElementById("sms-consent-feedback");
+
+  if (yesBox && noBox) {
+    const updateConsentState = () => {
+      yesBox.closest(".sms-checkbox-option")?.classList.toggle("is-checked", yesBox.checked);
+      noBox.closest(".sms-checkbox-option")?.classList.toggle("is-checked", noBox.checked);
+
+      const selectedChoice = yesBox.checked ? "YES" : noBox.checked ? "NO" : "";
+
+      if (consentFeedback) {
+        if (selectedChoice === "YES") {
+          consentFeedback.hidden = false;
+          consentFeedback.textContent =
+            "SMS preference selected: YES — you agree to receive SMS text messages from TruCare Family Dentistry via (240) 433-5165. Please complete and submit the appointment form below.";
+        } else if (selectedChoice === "NO") {
+          consentFeedback.hidden = false;
+          consentFeedback.textContent =
+            "SMS preference selected: NO — you have opted out of SMS text messages from TruCare Family Dentistry. Please complete and submit the appointment form below.";
+        } else {
+          consentFeedback.hidden = true;
+          consentFeedback.textContent = "";
+        }
+      }
+
+      // If a Google Form SMS consent prefill entry ID is configured, sync the iframe URL
+      const entryId = googleFormCfg.smsConsentEntryId;
+      if (bookingMode === "google-form" && entryId && selectedChoice && bookingMount) {
+        const iframe = bookingMount.querySelector("iframe");
+        if (iframe && googleFormCfg.embedUrl) {
+          const url = new URL(googleFormCfg.embedUrl);
+          const prefillVal =
+            selectedChoice === "YES"
+              ? googleFormCfg.smsConsentYesValue || "YES"
+              : googleFormCfg.smsConsentNoValue || "NO";
+          url.searchParams.set(entryId, prefillVal);
+          iframe.src = url.toString();
+        }
+      }
+    };
+
+    yesBox.addEventListener("change", () => {
+      if (yesBox.checked) noBox.checked = false;
+      updateConsentState();
+    });
+
+    noBox.addEventListener("change", () => {
+      if (noBox.checked) yesBox.checked = false;
+      updateConsentState();
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     7. Gentle Scroll Reveal
      ------------------------------------------------------------------------ */
   const revealEls = document.querySelectorAll(".reveal");
   if (revealEls.length > 0 && "IntersectionObserver" in window) {
@@ -280,7 +336,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     7. Dynamic Copyright Year
+     8. Dynamic Copyright Year
      ------------------------------------------------------------------------ */
   const yearEl = document.getElementById("current-year");
   if (yearEl) {

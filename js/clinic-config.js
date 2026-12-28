@@ -53,6 +53,12 @@ window.TRUCARE_CONFIG = {
       subtitle:
         "Use the secure form below to request your appointment. Once submitted, our team will review your request and contact you to confirm a date and time that works best for you.",
       heightPx: 1880,
+      // Optional: if you add a YES/NO SMS consent question to your Google Form,
+      // paste its prefill entry ID here (e.g. "entry.123456789") so checking YES/NO
+      // on the page automatically prefills the embedded Google Form too.
+      smsConsentEntryId: "",
+      smsConsentYesValue: "YES",
+      smsConsentNoValue: "NO",
     },
 
     archy: {

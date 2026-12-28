@@ -16,4 +16,8 @@
     <loc>https://www.mytcfd.com/contact/</loc>
     <priority>0.9</priority>
   </url>
+  <url>
+    <loc>https://www.mytcfd.com/privacy-policy/</loc>
+    <priority>0.6</priority>
+  </url>
 </urlset>

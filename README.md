@@ -11,8 +11,22 @@ Built with clean semantic HTML, CSS, and lightweight JavaScript — **zero build
 - `/` (`index.html`) — Home: Welcome hero with team photo, live Eastern Time office hours (including the 3rd Friday schedule), philosophy, services overview, all 9 in-network insurance plans, team preview, and interactive Greenbelt map.
 - `/services/` (`services/index.html`) — Complete dental services catalog with interactive category filter and same-day emergency banner.
 - `/about/` (`about/index.html`) — Practice story (continuing Dr. John Powers' legacy), Dr. Thanh Truc Tran spotlight, and full team biographies (Martha Del Valle, Kai Olario, Casey Ferguson).
-- `/contact/` (`contact/index.html`) — Emergency guidance, Archy-ready online appointment booking panel (currently running Dr. Tran's Google Form), sticky office details, and Google Map.
+- `/contact/` (`contact/index.html`) — Emergency guidance, **Online Appointment Request Form** (with integrated carrier-compliant **TruCare Family Dentistry** SMS consent and separate unchecked **YES** / **NO** checkboxes, plus Archy-ready config), and sticky office details + Google Map.
+- `/privacy-policy/` (`privacy-policy/index.html`) — Privacy Policy & SMS Text Messaging Terms page linked from every page's footer and the Online Appointment Request Form.
 - `/home/` (`home/index.html`) — Automatic redirect from the legacy Google Sites `/home` URL to `/`.
+
+---
+
+## Archy SMS Carrier Compliance & Replacing the Privacy Policy
+
+To satisfy mobile carrier (10DLC) requirements for Archy SMS messaging:
+
+1. **Privacy Policy & SMS Terms (`/privacy-policy/index.html`)**:
+   - Linked in the footer of every page and directly inside the SMS consent block on `/contact/`.
+   - To paste your exact SMS terms / Privacy Policy form from Archy, open `privacy-policy/index.html` and replace the markup inside `<div id="sms-policy-content">...</div>`.
+2. **Online Appointment Request Form (`/contact/index.html`)**:
+   - Includes **TruCare Family Dentistry** explicitly in the SMS consent line (referencing `(240) 433-5165` as SMS-only) and provides two separate unchecked checkboxes (**YES** and **NO**) directly inside the Online Appointment Request Form panel.
+   - **Saving YES/NO inside Google Forms (until Archy launches):** Add a required checkbox question inside Dr. Tran's Google Form with options `YES` and `NO` so each patient's choice is saved in her Google Form alerts/sheet. Optionally, copy its Google Form prefill `entry.XXXXXXXXX` ID into `booking.googleForm.smsConsentEntryId` in `js/clinic-config.js` so selecting YES/NO on the page automatically prefills the embedded Google Form as well.
 
 ---
 
