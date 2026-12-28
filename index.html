@@ -65,8 +65,8 @@
       <a class="brand-link" href="./" aria-label="TruCare Family Dentistry Home">
         <img class="brand-logo" src="./assets/trucare-logo.png" alt="" width="72" height="46">
         <span class="brand-text">
-          <span class="brand-name">TruCare Family Dentistry</span>
-          <span class="brand-location">Greenbelt, MD</span>
+          <span class="brand-name" data-cfg-text="name">TruCare Family Dentistry</span>
+          <span class="brand-location" data-cfg-text="locationShort">Greenbelt, MD</span>
         </span>
       </a>
 
@@ -78,9 +78,9 @@
       </nav>
 
       <div class="header-actions">
-        <a class="header-phone" href="tel:+13014418686">
+        <a class="header-phone" href="tel:+13014418686" data-cfg-href="phoneHref">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-          (301) 441-8686
+          <span data-cfg-text="phoneDisplay">(301) 441-8686</span>
         </a>
         <a class="btn btn--primary btn--sm" href="./contact/#book" data-booking-cta>Book Appointment</a>
         <button class="menu-toggle" id="mobile-menu-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-drawer">
@@ -101,10 +101,10 @@
       </nav>
       <div class="mobile-drawer-cta">
         <a class="btn btn--primary" href="./contact/#book" data-booking-cta>Book Appointment</a>
-        <a class="btn btn--secondary" href="tel:+13014418686">Call (301) 441-8686 (Call Only)</a>
-        <a class="btn btn--secondary" href="sms:+12404335165">Text (240) 433-5165 (SMS Only)</a>
+        <a class="btn btn--secondary" href="tel:+13014418686" data-cfg-href="phoneHref">Call <span data-cfg-text="phoneDisplay">(301) 441-8686</span> (Call Only)</a>
+        <a class="btn btn--secondary" href="sms:+12404335165" data-cfg-href="textHref">Text <span data-cfg-text="textDisplay">(240) 433-5165</span> (SMS Only)</a>
       </div>
-      <p class="mobile-drawer-hours">Tue–Fri: 8:00 AM – 4:00 PM · 3rd Fri: 8:00 AM – 12:00 PM</p>
+      <p class="mobile-drawer-hours" data-cfg-text="hours.compactLine">Tue–Fri: 8:00 AM – 4:00 PM · Sat–Mon: Closed</p>
     </div>
   </div>
 
@@ -124,21 +124,21 @@
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
               Book an Appointment
             </a>
-            <a class="btn btn--secondary" href="tel:+13014418686">
+            <a class="btn btn--secondary" href="tel:+13014418686" data-cfg-href="phoneHref">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-              Call (301) 441-8686
+              Call <span data-cfg-text="phoneDisplay">(301) 441-8686</span>
             </a>
           </div>
 
           <div class="hero-subaction">
             <span>Prefer texting (SMS only)?</span>
-            <a href="sms:+12404335165">Text our office at (240) 433-5165</a>
+            <a href="sms:+12404335165" data-cfg-href="textHref">Text our office at <span data-cfg-text="textDisplay">(240) 433-5165</span></a>
           </div>
 
           <div class="hero-trust-strip" aria-label="Practice highlights">
             <div class="trust-item">
-              <span class="trust-value"><span class="trust-star" aria-hidden="true">★</span> 4.9 / 5.0</span>
-              <span class="trust-label">198 Google Reviews</span>
+              <span class="trust-value"><span class="trust-star" aria-hidden="true">★</span> <span data-cfg-text="rating.score">4.9</span> / 5.0</span>
+              <span class="trust-label"><span data-cfg-text="rating.count">198</span> <span data-cfg-text="rating.source">Google Reviews</span></span>
             </div>
             <div class="trust-item">
               <span class="trust-value">Same-Day Care</span>
@@ -175,8 +175,8 @@
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
               Office Hours
             </span>
-            <span class="quick-strip-value">Tue – Fri: 8:00 AM – 4:00 PM</span>
-            <span class="quick-strip-note">3rd Friday: 8:00 AM – 12:00 PM · Sat–Mon Closed</span>
+            <span class="quick-strip-value" data-cfg-text="hours.openDaysSummary">Tue – Fri: 8:00 AM – 4:00 PM</span>
+            <span class="quick-strip-note" data-cfg-text="hours.closedDaysSummary">Sat – Mon: Closed</span>
             <span class="status-badge status-badge--closed" data-office-status>Checking office hours…</span>
           </div>
 
@@ -185,9 +185,9 @@
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
               Greenbelt Location
             </span>
-            <span class="quick-strip-value">8955 Edmonston Rd, Suite N</span>
-            <span class="quick-strip-note">Greenbelt, MD 20770</span>
-            <a href="https://maps.app.goo.gl/LpSqnfUsVtA1YP5A8" target="_blank" rel="noopener noreferrer" style="font-size:0.88rem; font-weight:650; margin-top:0.2rem;">Get Directions on Google Maps →</a>
+            <span class="quick-strip-value" data-cfg-text="addressLine1">8955 Edmonston Rd, Suite N</span>
+            <span class="quick-strip-note" data-cfg-text="addressLine2">Greenbelt, MD 20770</span>
+            <a href="https://maps.app.goo.gl/LpSqnfUsVtA1YP5A8" data-cfg-href="mapsUrl" target="_blank" rel="noopener noreferrer" style="font-size:0.88rem; font-weight:650; margin-top:0.2rem;">Get Directions on Google Maps →</a>
           </div>
 
           <div class="quick-strip-item">
@@ -196,7 +196,7 @@
               Same-Day Emergencies
             </span>
             <span class="quick-strip-value">Toothache or broken tooth?</span>
-            <span class="quick-strip-note">Call <a href="tel:+13014418686">(301) 441-8686</a> for same-day urgent care.</span>
+            <span class="quick-strip-note">Call <a href="tel:+13014418686" data-cfg-href="phoneHref"><span data-cfg-text="phoneDisplay">(301) 441-8686</span></a> for same-day urgent care.</span>
             <a href="./contact/#emergency" style="font-size:0.88rem; font-weight:650; margin-top:0.2rem;">Emergency Guidance →</a>
           </div>
         </div>
@@ -338,7 +338,7 @@
             <p>We offer same-day emergency dental appointments to get you out of pain quickly and comfortably. Please call us right away so we can help.</p>
           </div>
           <div class="emergency-callout-actions">
-            <a class="btn btn--urgent" href="tel:+13014418686">Call (301) 441-8686 Now</a>
+            <a class="btn btn--urgent" href="tel:+13014418686" data-cfg-href="phoneHref">Call <span data-cfg-text="phoneDisplay">(301) 441-8686</span> Now</a>
             <a class="btn btn--secondary" href="./services/#emergency">Emergency Details</a>
           </div>
         </div>
@@ -355,7 +355,7 @@
             We are happy to work with your dental provider to help you get the most from your coverage. We are proud to be <strong>in-network</strong> with the major insurance plans listed here.
           </p>
           <div class="insurance-note-box">
-            <strong>Don't see your plan listed?</strong> You may still be covered! Please call our office team at <a href="tel:+13014418686">(301) 441-8686</a> (call only) for details about out-of-network benefits or billing options.
+            <strong>Don't see your plan listed?</strong> You may still be covered! Please call our office team at <a href="tel:+13014418686" data-cfg-href="phoneHref"><span data-cfg-text="phoneDisplay">(301) 441-8686</span></a> (call only) for details about out-of-network benefits or billing options.
           </div>
         </div>
 
@@ -464,8 +464,8 @@
                 </span>
                 <div>
                   <span class="contact-detail-label">Address</span>
-                  <a class="contact-detail-value" href="https://maps.app.goo.gl/LpSqnfUsVtA1YP5A8" target="_blank" rel="noopener noreferrer">
-                    8955 Edmonston Rd, Suite N<br>Greenbelt, MD 20770
+                  <a class="contact-detail-value" href="https://maps.app.goo.gl/LpSqnfUsVtA1YP5A8" data-cfg-href="mapsUrl" target="_blank" rel="noopener noreferrer">
+                    <span data-cfg-text="addressLine1">8955 Edmonston Rd, Suite N</span><br><span data-cfg-text="addressLine2">Greenbelt, MD 20770</span>
                   </a>
                 </div>
               </li>
@@ -475,7 +475,7 @@
                 </span>
                 <div>
                   <span class="contact-detail-label">Call Us (Call Only)</span>
-                  <a class="contact-detail-value" href="tel:+13014418686">(301) 441-8686</a>
+                  <a class="contact-detail-value" href="tel:+13014418686" data-cfg-href="phoneHref"><span data-cfg-text="phoneDisplay">(301) 441-8686</span></a>
                 </div>
               </li>
               <li>
@@ -484,7 +484,7 @@
                 </span>
                 <div>
                   <span class="contact-detail-label">Text Us (SMS Only)</span>
-                  <a class="contact-detail-value" href="sms:+12404335165">(240) 433-5165</a>
+                  <a class="contact-detail-value" href="sms:+12404335165" data-cfg-href="textHref"><span data-cfg-text="textDisplay">(240) 433-5165</span></a>
                 </div>
               </li>
               <li>
@@ -493,7 +493,7 @@
                 </span>
                 <div>
                   <span class="contact-detail-label">Email</span>
-                  <span class="contact-detail-value">Available upon request</span>
+                  <span class="contact-detail-value" data-cfg-text="emailHomeDisplay" data-cfg-email>Available upon request</span>
                 </div>
               </li>
             </ul>
@@ -501,19 +501,17 @@
             <h4 style="font-family:var(--font-sans); font-size:0.78rem; text-transform:uppercase; letter-spacing:0.09em; color:var(--brand-accent); margin-top:1.75rem;">Office Hours</h4>
             <table class="hours-table" aria-label="Weekly office hours">
               <tbody>
-                <tr><th>Tuesday – Friday</th><td>8:00 AM – 4:00 PM</td></tr>
-                <tr><th>Saturday – Monday</th><td>Closed</td></tr>
+                <tr><th data-cfg-text="hours.openDaysLong">Tuesday – Friday</th><td data-cfg-text="hours.openTimeRange">8:00 AM – 4:00 PM</td></tr>
+                <tr><th data-cfg-text="hours.closedDaysLong">Saturday – Monday</th><td data-cfg-text="hours.closedLabel">Closed</td></tr>
               </tbody>
             </table>
-            <div class="hours-special-note">
-              3rd Friday of the month: 8:00 AM – 12:00 PM
-            </div>
+            <div class="hours-special-note" data-cfg-special-hours hidden></div>
           </div>
 
           <div class="map-card">
             <div class="map-frame-wrap">
               <iframe
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3100.7714066115327!2d-76.9004878!3d38.9977132!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89b7c3e3e21faf3d%3A0x3aab30ceb4e2d065!2sThanh%20Truc%20Tran%2C%20DMD!5e0!3m2!1sen!2sus!4v1753373266532!5m2!1sen!2sus"
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3100.7714066115327!2d-76.9004878!3d38.9977132!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89b7c3e3e21faf3d%3A0x3aab30ceb4e2d065!2sThanh%20Truc%20Tran%2C%20DMD!5e0!3m2!1sen!2sus!4v1753373266532!5m2!1sen!2sus" data-cfg-src="mapsEmbedUrl"
                 title="Google Map showing TruCare Family Dentistry at 8955 Edmonston Rd, Suite N, Greenbelt, MD 20770"
                 loading="lazy"
                 referrerpolicy="no-referrer-when-downgrade"
@@ -521,8 +519,8 @@
               </iframe>
             </div>
             <div class="map-card-footer">
-              <span><strong>4.9 ★</strong> (198 reviews) · Greenbelt, MD</span>
-              <a href="https://maps.app.goo.gl/LpSqnfUsVtA1YP5A8" target="_blank" rel="noopener noreferrer" style="font-weight:650;">Open in Google Maps →</a>
+              <span><strong><span data-cfg-text="rating.score">4.9</span> ★</strong> (<span data-cfg-text="rating.count">198</span> reviews) · <span data-cfg-text="locationShort">Greenbelt, MD</span></span>
+              <a href="https://maps.app.goo.gl/LpSqnfUsVtA1YP5A8" data-cfg-href="mapsUrl" target="_blank" rel="noopener noreferrer" style="font-weight:650;">Open in Google Maps →</a>
             </div>
           </div>
         </div>
@@ -539,7 +537,7 @@
         </div>
         <div class="cta-band-actions">
           <a class="btn btn--light" href="./contact/#book" data-booking-cta>Book Appointment Online</a>
-          <a class="btn btn--outline-light" href="tel:+13014418686">Call (301) 441-8686</a>
+          <a class="btn btn--outline-light" href="tel:+13014418686" data-cfg-href="phoneHref">Call <span data-cfg-text="phoneDisplay">(301) 441-8686</span></a>
         </div>
       </div>
     </section>
@@ -553,8 +551,8 @@
           <a class="brand-link" href="./">
             <img class="brand-logo" src="./assets/trucare-logo-light.png" alt="" width="85" height="54">
             <span class="brand-text">
-              <span class="brand-name">TruCare Family Dentistry</span>
-              <span class="brand-location">Thanh Truc Tran, DMD</span>
+              <span class="brand-name" data-cfg-text="name">TruCare Family Dentistry</span>
+              <span class="brand-location" data-cfg-text="doctor">Thanh Truc Tran, DMD</span>
             </span>
           </a>
           <p class="footer-brand-desc">
@@ -576,19 +574,18 @@
         <div>
           <h3 class="footer-heading">Contact</h3>
           <ul class="footer-links">
-            <li><a href="tel:+13014418686">Call Only: (301) 441-8686</a></li>
-            <li><a href="sms:+12404335165">Text / SMS Only: (240) 433-5165</a></li>
-            <li>Email: Upon request</li>
-            <li><a href="https://maps.app.goo.gl/LpSqnfUsVtA1YP5A8" target="_blank" rel="noopener noreferrer">8955 Edmonston Rd, Suite N<br>Greenbelt, MD 20770</a></li>
+            <li><a href="tel:+13014418686" data-cfg-href="phoneHref">Call Only: <span data-cfg-text="phoneDisplay">(301) 441-8686</span></a></li>
+            <li><a href="sms:+12404335165" data-cfg-href="textHref">Text / SMS Only: <span data-cfg-text="textDisplay">(240) 433-5165</span></a></li>
+            <li>Email: <span data-cfg-text="emailDisplay" data-cfg-email>Upon request</span></li>
+            <li><a href="https://maps.app.goo.gl/LpSqnfUsVtA1YP5A8" data-cfg-href="mapsUrl" target="_blank" rel="noopener noreferrer"><span data-cfg-text="addressLine1">8955 Edmonston Rd, Suite N</span><br><span data-cfg-text="addressLine2">Greenbelt, MD 20770</span></a></li>
           </ul>
         </div>
 
         <div>
           <h3 class="footer-heading">Office Hours</h3>
           <ul class="footer-links">
-            <li>Tue – Fri: 8:00 AM – 4:00 PM</li>
-            <li>3rd Friday: 8:00 AM – 12:00 PM</li>
-            <li>Sat – Mon: Closed</li>
+            <li data-cfg-text="hours.openDaysSummary">Tue – Fri: 8:00 AM – 4:00 PM</li>
+            <li data-cfg-text="hours.closedDaysSummary">Sat – Mon: Closed</li>
           </ul>
         </div>
       </div>
@@ -598,7 +595,7 @@
         <span class="footer-legal-links">
           <a href="./privacy-policy/">Privacy Policy &amp; SMS Terms</a>
           <span aria-hidden="true">·</span>
-          <span>Serving Greenbelt, MD &amp; surrounding communities</span>
+          <span data-cfg-text="servingArea">Serving Greenbelt, MD &amp; surrounding communities</span>
         </span>
       </div>
     </div>
@@ -606,11 +603,11 @@
 
   <!-- Mobile Quick-Action Bar -->
   <nav class="mobile-action-bar" aria-label="Quick Contact Actions">
-    <a class="mobile-action-btn" href="tel:+13014418686">
+    <a class="mobile-action-btn" href="tel:+13014418686" data-cfg-href="phoneHref">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
       Call
     </a>
-    <a class="mobile-action-btn" href="sms:+12404335165">
+    <a class="mobile-action-btn" href="sms:+12404335165" data-cfg-href="textHref">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
       Text
     </a>

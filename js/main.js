@@ -1,10 +1,74 @@
 /**
- * TruCare Family Dentistry — Interactive Enhancements & Archy-Ready Booking Engine
+ * TruCare Family Dentistry — Dynamic Config Bindings, Live Hours & Archy-Ready Booking
  */
 (function () {
   "use strict";
 
   const config = window.TRUCARE_CONFIG || {};
+  const clinic = config.clinic || {};
+  const hoursCfg = clinic.hours || {};
+
+  /* ------------------------------------------------------------------------
+     Helper: Safely resolve nested dot paths like "hours.openDaysSummary"
+     ------------------------------------------------------------------------ */
+  function resolvePath(obj, path) {
+    return String(path || "")
+      .split(".")
+      .reduce((acc, key) => (acc && acc[key] !== undefined ? acc[key] : undefined), obj);
+  }
+
+  /* ------------------------------------------------------------------------
+     0. Apply Centralized Clinic Config Variables Across the DOM
+     ------------------------------------------------------------------------ */
+  document.querySelectorAll("[data-cfg-text]").forEach((el) => {
+    const val = resolvePath(clinic, el.getAttribute("data-cfg-text"));
+    if (val !== undefined && val !== null) {
+      el.textContent = String(val);
+    }
+  });
+
+  document.querySelectorAll("[data-cfg-href]").forEach((el) => {
+    const val = resolvePath(clinic, el.getAttribute("data-cfg-href"));
+    if (val) {
+      el.setAttribute("href", String(val));
+    }
+  });
+
+  document.querySelectorAll("[data-cfg-src]").forEach((el) => {
+    const val = resolvePath(clinic, el.getAttribute("data-cfg-src"));
+    if (val && el.getAttribute("src") !== String(val)) {
+      el.setAttribute("src", String(val));
+    }
+  });
+
+  // Optional email link upgrade when clinic.emailHref is provided
+  if (clinic.emailHref) {
+    document.querySelectorAll("[data-cfg-email]").forEach((el) => {
+      const label = clinic.emailDisplay || clinic.emailHref.replace(/^mailto:/i, "");
+      if (el.tagName === "A") {
+        el.href = clinic.emailHref;
+        el.textContent = label;
+      } else {
+        const a = document.createElement("a");
+        a.href = clinic.emailHref;
+        a.className = el.className;
+        a.textContent = label;
+        el.replaceWith(a);
+      }
+    });
+  }
+
+  // Optional special hours note (hidden automatically when empty)
+  document.querySelectorAll("[data-cfg-special-hours]").forEach((el) => {
+    const note = (hoursCfg.specialNote || "").trim();
+    if (note) {
+      el.textContent = note;
+      el.hidden = false;
+    } else {
+      el.textContent = "";
+      el.hidden = true;
+    }
+  });
 
   /* ------------------------------------------------------------------------
      1. Sticky Header Scroll Shadow
@@ -69,15 +133,49 @@
   }
 
   /* ------------------------------------------------------------------------
-     3. Live Office Hours Status (Eastern Time + 3rd Friday Rule)
+     3. Live Office Hours Status (Driven by clinic.hours.schedule & timezone)
      ------------------------------------------------------------------------ */
+  function parseTimeToMinutes(hhmm) {
+    const [h, m] = String(hhmm || "00:00").split(":").map((n) => parseInt(n, 10));
+    return h * 60 + (m || 0);
+  }
+
+  function formatMinutes12h(totalMinutes) {
+    const h24 = Math.floor(totalMinutes / 60) % 24;
+    const m = totalMinutes % 60;
+    const period = h24 >= 12 ? "PM" : "AM";
+    const h12 = h24 % 12 === 0 ? 12 : h24 % 12;
+    return `${h12}:${String(m).padStart(2, "0")} ${period}`;
+  }
+
   function getGreenbeltOfficeStatus() {
+    const fallbackText = hoursCfg.openDaysSummary || "Tue – Fri: 8:00 AM – 4:00 PM";
     try {
+      const tz = clinic.timezone || "America/New_York";
+      const schedule = hoursCfg.schedule || {
+        Mon: null,
+        Tue: { open: "08:00", close: "16:00" },
+        Wed: { open: "08:00", close: "16:00" },
+        Thu: { open: "08:00", close: "16:00" },
+        Fri: { open: "08:00", close: "16:00" },
+        Sat: null,
+        Sun: null,
+      };
+      const dayOrder = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+      const dayNames = {
+        Sun: "Sunday",
+        Mon: "Monday",
+        Tue: "Tuesday",
+        Wed: "Wednesday",
+        Thu: "Thursday",
+        Fri: "Friday",
+        Sat: "Saturday",
+      };
+
       const now = new Date();
       const formatter = new Intl.DateTimeFormat("en-US", {
-        timeZone: "America/New_York",
+        timeZone: tz,
         weekday: "short",
-        day: "numeric",
         hour: "numeric",
         minute: "numeric",
         hour12: false,
@@ -88,41 +186,51 @@
         parts[part.type] = part.value;
       }
 
-      const weekday = parts.weekday; // Sun, Mon, Tue, Wed, Thu, Fri, Sat
-      const dayOfMonth = parseInt(parts.day, 10);
+      const weekday = parts.weekday;
       const hour = parseInt(parts.hour, 10) % 24;
       const minute = parseInt(parts.minute, 10);
       const currentMinutes = hour * 60 + minute;
 
-      const isThirdFriday = weekday === "Fri" && dayOfMonth >= 15 && dayOfMonth <= 21;
-      const isOpenDay = ["Tue", "Wed", "Thu", "Fri"].includes(weekday);
-      const openMinute = 8 * 60; // 8:00 AM
-      const closeMinute = isThirdFriday ? 12 * 60 : 16 * 60; // 12:00 PM on 3rd Fri, else 4:00 PM
+      const todaySlot = schedule[weekday];
+      if (todaySlot && todaySlot.open && todaySlot.close) {
+        const openMin = parseTimeToMinutes(todaySlot.open);
+        const closeMin = parseTimeToMinutes(todaySlot.close);
 
-      if (isOpenDay && currentMinutes >= openMinute && currentMinutes < closeMinute) {
-        const closeLabel = isThirdFriday ? "12:00 PM (3rd Friday)" : "4:00 PM";
-        return {
-          open: true,
-          text: `Open now · Closes at ${closeLabel}`,
-        };
+        if (currentMinutes >= openMin && currentMinutes < closeMin) {
+          return {
+            open: true,
+            text: `Open now · Closes at ${formatMinutes12h(closeMin)}`,
+          };
+        }
+
+        if (currentMinutes < openMin) {
+          return {
+            open: false,
+            text: `Opens today at ${formatMinutes12h(openMin)}`,
+          };
+        }
       }
 
-      if (isOpenDay && currentMinutes < openMinute) {
-        return {
-          open: false,
-          text: isThirdFriday
-            ? "Opens today at 8:00 AM (closes 12:00 PM)"
-            : "Opens today at 8:00 AM",
-        };
+      // Find next scheduled open day
+      const todayIdx = dayOrder.indexOf(weekday);
+      if (todayIdx !== -1) {
+        for (let offset = 1; offset <= 7; offset += 1) {
+          const nextKey = dayOrder[(todayIdx + offset) % 7];
+          const nextSlot = schedule[nextKey];
+          if (nextSlot && nextSlot.open) {
+            const nextOpenLabel = formatMinutes12h(parseTimeToMinutes(nextSlot.open));
+            const dayPhrase = offset === 1 ? "tomorrow" : dayNames[nextKey];
+            return {
+              open: false,
+              text: `Closed now · Opens ${dayPhrase} at ${nextOpenLabel}`,
+            };
+          }
+        }
       }
 
-      // Determine next open day
-      if (weekday === "Tue" || weekday === "Wed" || weekday === "Thu") {
-        return { open: false, text: "Closed now · Opens tomorrow at 8:00 AM" };
-      }
-      return { open: false, text: "Closed now · Opens Tuesday at 8:00 AM" };
+      return { open: false, text: fallbackText };
     } catch (_err) {
-      return { open: false, text: "Tue–Fri, 8:00 AM – 4:00 PM" };
+      return { open: false, text: fallbackText };
     }
   }
 
@@ -163,7 +271,6 @@
       });
     });
 
-    // If page loaded with a hash matching a service category, show all & scroll cleanly
     if (window.location.hash) {
       const targetId = window.location.hash.slice(1);
       const matchingCard = document.getElementById(targetId);
@@ -180,8 +287,12 @@
   const bookingMode = bookingCfg.mode || "google-form";
   const archyCfg = bookingCfg.archy || {};
   const googleFormCfg = bookingCfg.googleForm || {};
+  const phoneDisplay = clinic.phoneDisplay || "(301) 441-8686";
+  const phoneHref = clinic.phoneHref || "tel:+13014418686";
+  const textDisplay = clinic.textDisplay || "(240) 433-5165";
+  const textHref = clinic.textHref || "sms:+12404335165";
+  const clinicName = clinic.name || "TruCare Family Dentistry";
 
-  // Update global booking CTA links if switched to Archy external link mode
   if (bookingMode === "archy-link" && archyCfg.bookingUrl) {
     document.querySelectorAll("[data-booking-cta]").forEach((anchor) => {
       anchor.setAttribute("href", archyCfg.bookingUrl);
@@ -190,7 +301,6 @@
     });
   }
 
-  // Load Archy JavaScript widget globally if switched to archy-widget mode
   if (bookingMode === "archy-widget" && archyCfg.widgetScriptUrl) {
     const script = document.createElement("script");
     script.src = archyCfg.widgetScriptUrl;
@@ -200,7 +310,6 @@
     document.head.appendChild(script);
   }
 
-  // Render the Booking Panel on the Contact page
   const bookingMount = document.getElementById("booking-mount");
   if (bookingMount) {
     const titleEl = document.getElementById("booking-panel-title");
@@ -217,7 +326,7 @@
 
       const iframe = document.createElement("iframe");
       iframe.src = archyCfg.embedUrl;
-      iframe.title = "Online Appointment Scheduler — TruCare Family Dentistry";
+      iframe.title = `Online Appointment Scheduler — ${clinicName}`;
       iframe.style.height = `${archyCfg.heightPx || 820}px`;
       iframe.loading = "lazy";
       bookingMount.innerHTML = "";
@@ -234,11 +343,10 @@
           <a class="btn btn--primary" href="${archyCfg.bookingUrl}" target="_blank" rel="noopener noreferrer">
             ${archyCfg.ctaLabel || "Schedule Online"}
           </a>
-          <p style="font-size: 0.88rem;">Prefer to talk with Kai or our front desk? Call <a href="tel:+13014418686">(301) 441-8686</a> (call only) or text <a href="sms:+12404335165">(240) 433-5165</a> (SMS only).</p>
+          <p style="font-size: 0.88rem;">Prefer to talk with Kai or our front desk? Call <a href="${phoneHref}">${phoneDisplay}</a> (call only) or text <a href="${textHref}">${textDisplay}</a> (SMS only).</p>
         </div>
       `;
     } else {
-      // Default active mode: Dr. Tran's live Google Appointment Request Form
       if (titleEl && googleFormCfg.title) titleEl.textContent = googleFormCfg.title;
       if (subtitleEl && googleFormCfg.subtitle) subtitleEl.textContent = googleFormCfg.subtitle;
       if (fallbackLink && googleFormCfg.directUrl) {
@@ -248,8 +356,8 @@
       if (googleFormCfg.embedUrl) {
         const iframe = document.createElement("iframe");
         iframe.src = googleFormCfg.embedUrl;
-        iframe.title = "Appointment Request with Dr. Tran, DMD";
-        iframe.style.height = `${googleFormCfg.heightPx || 1450}px`;
+        iframe.title = `Appointment Request with ${clinic.doctor || "Dr. Tran, DMD"}`;
+        iframe.style.height = `${googleFormCfg.heightPx || 1880}px`;
         iframe.setAttribute("marginheight", "0");
         iframe.setAttribute("marginwidth", "0");
         bookingMount.innerHTML = "";
@@ -276,18 +384,17 @@
         if (selectedChoice === "YES") {
           consentFeedback.hidden = false;
           consentFeedback.textContent =
-            "SMS preference selected: YES — you agree to receive SMS text messages from TruCare Family Dentistry via (240) 433-5165. Please complete and submit the appointment form below.";
+            `SMS preference selected: YES — you agree to receive SMS text messages from ${clinicName} via ${textDisplay}. Please complete and submit the appointment form below.`;
         } else if (selectedChoice === "NO") {
           consentFeedback.hidden = false;
           consentFeedback.textContent =
-            "SMS preference selected: NO — you have opted out of SMS text messages from TruCare Family Dentistry. Please complete and submit the appointment form below.";
+            `SMS preference selected: NO — you have opted out of SMS text messages from ${clinicName}. Please complete and submit the appointment form below.`;
         } else {
           consentFeedback.hidden = true;
           consentFeedback.textContent = "";
         }
       }
 
-      // If a Google Form SMS consent prefill entry ID is configured, sync the iframe URL
       const entryId = googleFormCfg.smsConsentEntryId;
       if (bookingMode === "google-form" && entryId && selectedChoice && bookingMount) {
         const iframe = bookingMount.querySelector("iframe");

@@ -8,12 +8,27 @@ Built with clean semantic HTML, CSS, and lightweight JavaScript — **zero build
 
 ## Pages & Structure
 
-- `/` (`index.html`) — Home: Welcome hero with team photo, live Eastern Time office hours (including the 3rd Friday schedule), philosophy, services overview, all 9 in-network insurance plans, team preview, and interactive Greenbelt map.
+- `/` (`index.html`) — Home: Welcome hero with team photo, live Eastern Time office hours, philosophy, services overview, all 9 in-network insurance plans with logos, team preview, and interactive Greenbelt map.
 - `/services/` (`services/index.html`) — Complete dental services catalog with interactive category filter and same-day emergency banner.
 - `/about/` (`about/index.html`) — Practice story (continuing Dr. John Powers' legacy), Dr. Thanh Truc Tran spotlight, and full team biographies (Martha Del Valle, Kai Olario).
 - `/contact/` (`contact/index.html`) — Emergency guidance, **Online Appointment Request Form** (with integrated carrier-compliant **TruCare Family Dentistry** SMS consent and separate unchecked **YES** / **NO** checkboxes, plus Archy-ready config), and sticky office details + Google Map.
 - `/privacy-policy/` (`privacy-policy/index.html`) — Privacy Policy & SMS Text Messaging Terms page linked from every page's footer and the Online Appointment Request Form.
 - `/home/` (`home/index.html`) — Automatic redirect from the legacy Google Sites `/home` URL to `/`.
+
+---
+
+## Centralized Site Configuration (`js/clinic-config.js`)
+
+Edit **`js/clinic-config.js`** to update site-wide clinic details in one place — every page updates automatically via `js/main.js`:
+
+- **Phone (Call Only):** `clinic.phoneDisplay` & `clinic.phoneHref`
+- **Text / SMS Only:** `clinic.textDisplay` & `clinic.textHref`
+- **Business Hours & Live Status:** `clinic.hours` (`openDaysSummary`, `closedDaysSummary`, `compactLine`, `fullLine`, `specialNote`, and day-by-day `schedule` driving the live Eastern Time Open/Closed badge)
+- **Address & Google Maps:** `clinic.addressLine1`, `addressLine2`, `fullAddress`, `mapsUrl`, `mapsEmbedUrl`
+- **Email:** `clinic.emailDisplay`, `emailHomeDisplay`, and optional `emailHref` (`mailto:...`)
+- **Google Rating:** `clinic.rating.score`, `count`, `source`
+- **Practice Identity:** `clinic.name`, `doctor`, `locationShort`, `servingArea`
+- **Booking Provider (Google Forms → Archy):** `booking.mode`, `booking.googleForm`, `booking.archy`
 
 ---
 
