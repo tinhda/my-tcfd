@@ -10,7 +10,7 @@ Built with clean semantic HTML, CSS, and lightweight JavaScript — **zero build
 
 - `/` (`index.html`) — Home: Welcome hero with team photo, live Eastern Time office hours (including the 3rd Friday schedule), philosophy, services overview, all 9 in-network insurance plans, team preview, and interactive Greenbelt map.
 - `/services/` (`services/index.html`) — Complete dental services catalog with interactive category filter and same-day emergency banner.
-- `/about/` (`about/index.html`) — Practice story (continuing Dr. John Powers' legacy), Dr. Thanh Truc Tran spotlight, and full team biographies (Martha Del Valle, Kai Olario, Casey Ferguson).
+- `/about/` (`about/index.html`) — Practice story (continuing Dr. John Powers' legacy), Dr. Thanh Truc Tran spotlight, and full team biographies (Martha Del Valle, Kai Olario).
 - `/contact/` (`contact/index.html`) — Emergency guidance, **Online Appointment Request Form** (with integrated carrier-compliant **TruCare Family Dentistry** SMS consent and separate unchecked **YES** / **NO** checkboxes, plus Archy-ready config), and sticky office details + Google Map.
 - `/privacy-policy/` (`privacy-policy/index.html`) — Privacy Policy & SMS Text Messaging Terms page linked from every page's footer and the Online Appointment Request Form.
 - `/home/` (`home/index.html`) — Automatic redirect from the legacy Google Sites `/home` URL to `/`.
